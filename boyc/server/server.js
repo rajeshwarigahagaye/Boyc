@@ -9,6 +9,7 @@ import userRoutes from './routes/users.js';
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 // Middleware
@@ -16,7 +17,8 @@ app.use(cors({
   origin: [
     'http://localhost:5173',
     'http://localhost:3000',
-    'https://rajeshwarigahagaye.github.io'
+    'https://rajeshwarigahagaye.github.io',
+    process.env.FRONTEND_URL
   ],
   credentials: true
 }));
@@ -35,15 +37,15 @@ app.get('/api/health', (req, res) => {
 
 // MongoDB Connection
 const uri = process.env.MONGODB_URI;
-console.log('🔍 MONGODB_URI set:', !!uri);
-console.log('🔍 URI starts with:', uri ? uri.substring(0, 20) + '...' : 'UNDEFINED');
+// console.log('🔍 MONGODB_URI set:', !!uri);
+// console.log('🔍 URI starts with:', uri ? uri.substring(0, 20) + '...' : 'UNDEFINED');
 
 mongoose
   .connect(uri)
   .then(() => {
-    console.log('✅ Connected to MongoDB');
+    // console.log('✅ Connected to MongoDB');
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`);
+     console.log(`🚀 Server running on port ${PORT}`);
     });
   })
   .catch((error) => {
