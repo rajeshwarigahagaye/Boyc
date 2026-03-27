@@ -34,8 +34,12 @@ app.get('/api/health', (req, res) => {
 });
 
 // MongoDB Connection
+const uri = process.env.MONGODB_URI;
+console.log('🔍 MONGODB_URI set:', !!uri);
+console.log('🔍 URI starts with:', uri ? uri.substring(0, 20) + '...' : 'UNDEFINED');
+
 mongoose
-  .connect(process.env.MONGODB_URI)
+  .connect(uri)
   .then(() => {
     console.log('✅ Connected to MongoDB');
     app.listen(PORT, () => {
