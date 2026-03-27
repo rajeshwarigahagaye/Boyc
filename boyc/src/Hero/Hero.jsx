@@ -17,9 +17,9 @@ export default function Hero() {
             </button>
           </div>
 
-          <div className="top-search-tags">
+          {/* <div className="top-search-tags">
             <strong>Top search:</strong> ...
-          </div>
+          </div> */}
 
           <button className="view-site-btn">View Full Site →</button>
         </div>
