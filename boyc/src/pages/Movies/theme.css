@@ -1,7 +1,93 @@
-/* Global Theme Styles */
+/* ============================================================
+   Movie Critic Diary — Cyberpunk Design System
+   Global CSS Custom Properties (Theme Variables)
+   ============================================================ */
+
+:root {
+  /* Core palette */
+  --primary-yellow: #FFD700;
+  --primary-yellow-dim: rgba(255, 215, 0, 0.5);
+  --primary-yellow-subtle: rgba(255, 215, 0, 0.1);
+  --primary-yellow-hover: #FFC700;
+
+  /* Background scale */
+  --deep-black: #0D0D0D;
+  --dark-gray: #1A1A1A;
+  --mid-gray: #2A2A2A;
+  --border-color: #333333;
+
+  /* Text colors */
+  --white: #FFFFFF;
+  --light-gray: #BBBBBB;
+  --disabled-text: #666666;
+
+  /* Semantic */
+  --error-red: #FF4444;
+
+  /* Cyberpunk glow effects */
+  --glow-yellow: 0 0 20px rgba(255, 215, 0, 0.5);
+  --glow-yellow-strong: 0 0 30px rgba(255, 215, 0, 0.7);
+  --card-hover-shadow: 0 8px 24px rgba(255, 215, 0, 0.2);
+
+  /* Borders */
+  --border-accent: 2px solid var(--primary-yellow);
+  --border-subtle: 2px solid var(--border-color);
+  --border-dashed: 2px dashed var(--border-color);
+
+  /* Transitions */
+  --transition-base: all 0.3s ease;
+}
+
+/* ============================================================
+   Base / Body
+   ============================================================ */
+
+body {
+  background-color: var(--deep-black);
+  color: var(--white);
+}
+
+/* ============================================================
+   Main container
+   ============================================================ */
+
 .movie-diary-container {
   background-color: var(--deep-black);
   color: var(--white);
   min-height: 100vh;
   padding: 2rem;
+}
+
+/* ============================================================
+   Cyberpunk interactive element accents
+   ============================================================ */
+
+/* Focused inputs glow */
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+}
+
+/* Buttons with yellow accent */
+button:not(:disabled) {
+  transition: var(--transition-base);
+}
+
+/* Scrollbar styling for cyberpunk feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--deep-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-yellow);
 }

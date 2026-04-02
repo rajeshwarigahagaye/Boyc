@@ -5,4 +5,15 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: '/Boyc/',
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./src/test-setup.js'],
+    // Increase timeout for property-based tests which can be slow under concurrent load
+    testTimeout: 30000,
+    // Run test files sequentially to avoid worker crashes from heavy PBT load
+    sequence: {
+      concurrent: false,
+    },
+  },
 })
