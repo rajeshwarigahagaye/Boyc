@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useSearch } from '../../context/SearchContext';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import ReviewForm from './components/ReviewForm';
 import Toast from '../../components/Toast';
 import { reviewsAPI } from '../../services/api';
@@ -12,38 +12,25 @@ const MovieCriticDiary = () => {
   const { isLoggedIn } = useAuth();
   const { refreshReviews } = useSearch();
   const navigate = useNavigate();
-  const [showToast, setShowToast] = useState(false);
-  const [toastMessage, setToastMessage] = useState('');
-  const [toastType, setToastType] = useState('success');
+
+  const [toast, setToast] = useState(null); // { message, type }
+
+  const showToast = (message, type = 'success') => setToast({ message, type });
 
   const addReview = async (reviewData) => {
     if (!isLoggedIn) {
-      setToastMessage('Please login to add reviews');
-      setToastType('error');
-      setShowToast(true);
+      showToast('Please log in to add reviews', 'error');
       return;
     }
 
     try {
       await reviewsAPI.create(reviewData);
-      
-      // Refresh the search context
       refreshReviews();
-      
-      // Show success toast
-      setToastMessage('Content Saved!');
-      setToastType('success');
-      setShowToast(true);
-
-      // Redirect to library after 1.5 seconds
-      setTimeout(() => {
-        navigate('/library');
-      }, 1500);
+      showToast('✅ Review saved successfully!', 'success');
+      setTimeout(() => navigate('/library'), 1600);
     } catch (err) {
-      console.error('Error saving review:', err);
-      setToastMessage('Failed to save review');
-      setToastType('error');
-      setShowToast(true);
+      const msg = err?.response?.data?.error || 'Failed to save review. Please try again.';
+      showToast(msg, 'error');
     }
   };
 
@@ -51,24 +38,27 @@ const MovieCriticDiary = () => {
     <div className="movie-diary-container">
       <header className="diary-header">
         <h1 className="diary-title">Drama Critic Diary</h1>
-        <p className="diary-subtitle">Add Your Drama Reviews</p>
+        <p className="diary-subtitle">Log your latest watch and rate it</p>
       </header>
 
       {isLoggedIn ? (
-        <ReviewForm onSubmit={addReview} />
+        <ReviewForm onSubmit={addReview} submitLabel="Add Review" />
       ) : (
         <div className="login-prompt">
           <p className="prompt-message">
-            🔒 Please login to add drama reviews
+            🔒 Please log in to add drama reviews
+          </p>
+          <p className="prompt-sub">
+            Don&apos;t have an account? Click <strong>Login</strong> in the top navigation to register for free.
           </p>
         </div>
       )}
 
-      {showToast && (
+      {toast && (
         <Toast
-          message={toastMessage}
-          type={toastType}
-          onClose={() => setShowToast(false)}
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
         />
       )}
     </div>

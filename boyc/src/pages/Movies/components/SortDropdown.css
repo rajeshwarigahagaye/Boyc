@@ -1,34 +1,43 @@
 .sort-dropdown {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  min-width: 0;
 }
 
 .sort-label {
-  color: var(--primary-yellow);
+  color: var(--primary-yellow, #FFD700);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 1px;
+  white-space: nowrap;
 }
 
 .sort-select {
-  padding: 0.75rem 1rem;
-  background-color: var(--deep-black);
-  border: 2px solid var(--dark-gray);
+  padding: 0.6rem 0.9rem;
+  background-color: var(--deep-black, #0D0D0D);
+  border: 2px solid var(--border-color, #333333);
   border-radius: 4px;
-  color: var(--white);
-  font-size: 1rem;
+  color: var(--white, #FFFFFF);
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: border-color 0.3s ease;
+  transition: border-color 0.25s ease;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 220px;
 }
 
 .sort-select:focus {
   outline: none;
-  border-color: var(--primary-yellow);
+  border-color: var(--primary-yellow, #FFD700);
 }
 
 .sort-select option {
-  background-color: var(--deep-black);
-  color: var(--white);
+  background-color: var(--deep-black, #0D0D0D);
+  color: var(--white, #FFFFFF);
+}
+
+@media (max-width: 768px) {
+  .sort-select { max-width: 100%; }
 }

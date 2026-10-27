@@ -3,10 +3,12 @@
   gap: 1.5rem;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 15rem));
   justify-content: start;
-  padding: 2rem 2rem;
+  padding: 1.5rem 0;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
 }
 
-/* Tablet: adjust for smaller screens */
 @media (max-width: 1400px) {
   .diary-grid {
     grid-template-columns: repeat(auto-fill, minmax(15rem, 15rem));
@@ -14,31 +16,41 @@
   }
 }
 
-/* Mobile: make cards responsive */
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   .diary-grid {
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    justify-content: center;
-    padding: 1rem;
-  }
-  
-  .diary-grid .movie-card {
-    width: 100%;
-    max-width: 15rem;
-    margin: 0 auto;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 1rem;
   }
 }
 
+/* ── Empty state ── */
 .empty-state {
   text-align: center;
   padding: 4rem 2rem;
-  background-color: var(--deep-black);
-  border: 2px dashed var(--dark-gray);
-  border-radius: 8px;
+  border: 2px dashed var(--border-color, #333333);
+  border-radius: 12px;
+  background-color: rgba(255, 215, 0, 0.03);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: block;
+  opacity: 0.7;
+}
+
+.empty-heading {
+  color: var(--primary-yellow, #FFD700);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .empty-message {
-  color: var(--light-gray);
-  font-size: 1.2rem;
+  color: var(--light-gray, #BBBBBB);
+  font-size: 1rem;
   margin: 0;
+  line-height: 1.6;
 }

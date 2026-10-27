@@ -9,9 +9,12 @@ const SortDropdown = ({ sortOption, onSortChange }) => {
         value={sortOption}
         onChange={(e) => onSortChange(e.target.value)}
         className="sort-select"
+        aria-label="Sort reviews"
       >
         <option value="newest">Newest Date</option>
         <option value="highest">Highest Rated</option>
+        <option value="genre">Genre (A–Z)</option>
+        <option value="favorites">Favorites First</option>
       </select>
     </div>
   );

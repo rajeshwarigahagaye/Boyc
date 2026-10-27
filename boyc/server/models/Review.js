@@ -53,6 +53,25 @@ const reviewSchema = new mongoose.Schema({
     min: 1,
     max: 10
   },
+  watchStatus: {
+    type: String,
+    enum: ['watching', 'completed', 'dropped', 'plan_to_watch'],
+    default: 'completed'
+  },
+  isFavorite: {
+    type: Boolean,
+    default: false
+  },
+  rewatchCount: {
+    type: Number,
+    default: 0,
+    min: 0
+  },
+  watchedEpisodes: {
+    type: Number,
+    default: 0,
+    min: 0
+  },
   timestamp: {
     type: Date,
     default: Date.now

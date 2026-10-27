@@ -1,5 +1,7 @@
 .search-bar-container {
   position: relative;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .search-bar {
@@ -11,7 +13,9 @@
   padding: 0.5rem 0.75rem;
   transition: all 0.3s ease;
   gap: 0.5rem;
-  min-width: 300px;
+  min-width: 260px;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .search-bar:focus-within {
@@ -175,16 +179,19 @@
 
 @media (max-width: 768px) {
   .search-bar {
-    min-width: 200px;
+    min-width: 0;
+    width: 100%;
   }
 
   .search-input {
     font-size: 0.85rem;
+    min-width: 0;
   }
 
   .genre-dropdown {
     right: auto;
     left: 0;
     min-width: 100%;
+    max-width: calc(100vw - 2rem);
   }
 }

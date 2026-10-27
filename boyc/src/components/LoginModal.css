@@ -166,3 +166,20 @@
   margin-bottom: 1rem;
   font-size: 0.9rem;
 }
+
+/* ── Mobile optimizations ── */
+@media (max-width: 480px) {
+  .modal-content {
+    width: 95%;
+    padding: 1.5rem 1.25rem;
+    box-sizing: border-box;
+  }
+
+  .modal-title { font-size: 1.4rem; }
+
+  .login-form input {
+    font-size: 16px; /* Prevent iOS auto-zoom */
+    box-sizing: border-box;
+    width: 100%;
+  }
+}

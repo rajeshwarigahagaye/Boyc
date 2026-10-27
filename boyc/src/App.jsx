@@ -8,6 +8,7 @@ import Hero from './Hero/Hero'
 import Home from './pages/Home/Home'
 import MovieCriticDiary from './pages/Movies/MovieCriticDiary'
 import Library from './pages/Library/Library'
+import NotFound from './pages/NotFound/NotFound'
 
 function App() {
   return (
@@ -18,10 +19,12 @@ function App() {
             <div className="landing-container">
               <TopNav />
               <Routes>
-                <Route path="/" element={<Hero />} />
-                <Route path="/home" element={<Home />} />
-                <Route path="/add-review" element={<MovieCriticDiary />} />
-                <Route path="/library" element={<Library />} />
+                <Route path="/"            element={<Hero />} />
+                <Route path="/home"        element={<Home />} />
+                <Route path="/add-review"  element={<MovieCriticDiary />} />
+                <Route path="/library"     element={<Library />} />
+                {/* Catch-all 404 */}
+                <Route path="*"            element={<NotFound />} />
               </Routes>
             </div>
           </Router>

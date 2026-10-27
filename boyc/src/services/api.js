@@ -30,7 +30,10 @@ export const reviewsAPI = {
   create: (reviewData) => api.post('/reviews', reviewData),
   update: (id, reviewData) => api.put(`/reviews/${id}`, reviewData),
   delete: (id) => api.delete(`/reviews/${id}`),
-  search: (query) => api.get(`/reviews/search?q=${query}`)
+  search: (query) => api.get(`/reviews/search?q=${query}`),
+  toggleFavorite: (id, isFavorite) => api.put(`/reviews/${id}`, { isFavorite }),
+  updateRewatch: (id, rewatchCount) => api.put(`/reviews/${id}`, { rewatchCount }),
+  updateWatchProgress: (id, watchedEpisodes) => api.put(`/reviews/${id}`, { watchedEpisodes })
 };
 
 // Users API
