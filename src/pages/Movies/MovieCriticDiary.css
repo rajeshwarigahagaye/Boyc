@@ -1,0 +1,66 @@
+.movie-diary-container {
+  background-color: var(--deep-black);
+  min-height: 100vh;
+  padding: 2rem;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.diary-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.diary-title {
+  color: var(--primary-yellow);
+  font-size: 3rem;
+  font-weight: 900;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px var(--gold-a-40);
+  line-height: 1.1;
+}
+
+.diary-subtitle {
+  color: var(--light-gray);
+  font-size: 1.1rem;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.login-prompt {
+  background-color: var(--dark-gray);
+  border: 2px solid var(--primary-yellow);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.prompt-message {
+  color: var(--primary-yellow);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  letter-spacing: 1px;
+}
+
+.prompt-sub {
+  color: var(--light-gray);
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .movie-diary-container { padding: 1.25rem; }
+  .diary-title { font-size: 2rem; letter-spacing: 2px; }
+  .diary-subtitle { font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .diary-title { font-size: 1.6rem; }
+}

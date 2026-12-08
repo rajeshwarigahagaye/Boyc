@@ -1,0 +1,10 @@
+/* ═══════════════════════════════════════════════════════════
+   Movies section — extended theme (inherits App.css tokens)
+   ═══════════════════════════════════════════════════════════ */
+
+.movie-diary-container {
+  background: var(--grad-bg);
+  color: var(--text-white);
+  min-height: 100vh;
+  padding: 2rem;
+}

@@ -1,0 +1,60 @@
+.edit-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--deep-overlay-92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.edit-modal-panel {
+  background-color: var(--dark-gray);
+  border: 2px solid var(--primary-yellow);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.edit-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: transparent;
+  border: 2px solid var(--primary-yellow);
+  color: var(--primary-yellow);
+  font-size: 1.6rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.25s ease;
+  line-height: 1;
+}
+
+.edit-modal-close:hover {
+  background-color: var(--primary-yellow);
+  color: var(--deep-black);
+}
+
+/* Custom scrollbar inside the modal */
+.edit-modal-panel::-webkit-scrollbar { width: 6px; }
+.edit-modal-panel::-webkit-scrollbar-track { background: var(--deep-black); }
+.edit-modal-panel::-webkit-scrollbar-thumb { background: var(--primary-yellow); border-radius: 3px; }
+
+@media (max-width: 768px) {
+  .edit-modal-panel {
+    max-height: 95vh;
+  }
+}

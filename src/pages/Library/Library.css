@@ -1,0 +1,276 @@
+/* ═══════════════════════════════════════════════════════════
+   LIBRARY PAGE
+   ═══════════════════════════════════════════════════════════ */
+.library-container {
+  color: var(--text-white);
+  min-height: 100vh;
+  padding: 2rem;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* ── Header ── */
+.library-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.library-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background: var(--grad-gold);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--glow-gold-sm);
+}
+
+.library-title {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin: 0 0 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 16px var(--gold-a-25));
+}
+
+.library-subtitle {
+  color: var(--light-gray);
+  font-size: 1rem;
+  margin: 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+/* ── Controls ── */
+.library-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.controls-left,
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.fav-filter-btn {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-bright);
+  background: transparent;
+  color: var(--light-gray);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t-base);
+  white-space: nowrap;
+}
+
+.fav-filter-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-subtle);
+}
+
+.fav-filter-btn.active {
+  background: var(--grad-gold);
+  border-color: transparent;
+  color: var(--deep-black);
+  box-shadow: var(--glow-gold-sm);
+}
+
+.result-count {
+  color: var(--disabled-text);
+  font-size: 0.82rem;
+  padding: 0.3rem 0;
+}
+
+.library-load-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  color: var(--error-bright);
+  background: var(--error-a-10);
+  border: 1px solid var(--error-a-40);
+  border-radius: var(--radius-md);
+}
+
+.library-retry-btn {
+  padding: 0.45rem 0.85rem;
+  color: var(--deep-black);
+  background: var(--grad-gold);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.library-retry-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.export-btn {
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-bright);
+  background: transparent;
+  color: var(--light-gray);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t-base);
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.export-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-subtle);
+}
+
+/* ── Genre chips ── */
+.genre-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.genre-chip {
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-color);
+  background: transparent;
+  color: var(--light-gray);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  white-space: nowrap;
+  animation: fadeIn 0.3s var(--ease-out) both;
+}
+
+.genre-chip:hover {
+  border-color: var(--gold-muted);
+  color: var(--gold);
+  background: var(--gold-subtle);
+  transform: translateY(-1px);
+}
+
+.genre-chip.active {
+  background: var(--grad-gold);
+  border-color: transparent;
+  color: var(--deep-black);
+  box-shadow: var(--glow-gold-sm);
+  transform: translateY(-1px);
+}
+
+/* ── Pagination ── */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 3rem;
+  padding-bottom: 2rem;
+  animation: fadeIn 0.3s var(--ease-out);
+}
+
+.page-btn {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-color);
+  background: transparent;
+  color: var(--light-gray);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  min-width: 40px;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--gold-muted);
+  color: var(--gold);
+  background: var(--gold-subtle);
+  transform: translateY(-1px);
+}
+
+.page-btn.active {
+  background: var(--grad-gold);
+  border-color: transparent;
+  color: var(--deep-black);
+  box-shadow: var(--glow-gold-sm);
+  font-weight: 800;
+}
+
+.page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── Misc ── */
+.loading-message {
+  text-align: center;
+  padding: 5rem 2rem;
+  color: var(--gold);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.login-prompt {
+  background: linear-gradient(135deg, var(--gold-a-05) 0%, var(--gold-a-03) 100%);
+  border: 1px solid var(--gold-a-25);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  text-align: center;
+  margin: 2rem 0;
+  backdrop-filter: blur(8px);
+}
+
+.prompt-message {
+  color: var(--gold);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .library-container { padding: 1rem; }
+  .library-title { font-size: 2rem; letter-spacing: 2px; }
+  .library-controls { flex-direction: column; align-items: flex-start; }
+  .controls-left, .controls-right { width: 100%; justify-content: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .library-title { font-size: 1.6rem; }
+  .genre-chips { gap: 0.35rem; }
+  .genre-chip { font-size: 0.72rem; padding: 0.3rem 0.65rem; }
+}

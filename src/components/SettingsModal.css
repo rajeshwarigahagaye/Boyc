@@ -1,0 +1,118 @@
+.settings-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--deep-overlay-85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5000;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.settings-modal-box {
+  background-color: var(--dark-gray);
+  border: 2px solid var(--primary-yellow);
+  border-radius: 8px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.settings-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--primary-yellow);
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-modal-close:hover { opacity: 0.7; }
+
+.settings-modal-title {
+  color: var(--primary-yellow);
+  font-size: 1.6rem;
+  margin: 0 0 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.settings-error {
+  color: var(--error-red);
+  margin: 0 0 1rem;
+}
+
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.color-picker-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.color-picker-group label {
+  color: var(--primary-yellow);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.color-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--deep-black);
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.5rem;
+}
+
+.color-input-wrapper input[type="color"] {
+  width: 60px;
+  height: 40px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.color-value {
+  color: var(--light-gray);
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+.reset-btn {
+  padding: 1rem;
+  background-color: transparent;
+  color: var(--primary-yellow);
+  border: 2px solid var(--primary-yellow);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+  background-color: var(--primary-yellow);
+  color: var(--deep-black);
+  transform: translateY(-2px);
+}

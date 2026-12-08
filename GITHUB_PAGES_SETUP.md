@@ -2,7 +2,7 @@
 
 ## ✅ What Has Been Configured
 
-### 1. Vite Configuration (`boyc/vite.config.js`)
+### 1. Vite Configuration (`vite.config.js`)
 - Added `base: '/Boyc/'` for GitHub Pages routing
 - **Action Required**: Update `/Boyc/` to match your actual repository name
 
@@ -13,13 +13,13 @@
 - No manual deployment needed!
 
 ### 3. Documentation
-- `boyc/DEPLOYMENT.md` - Detailed deployment guide
-- `boyc/deploy.sh` - Optional local build script
+- `DEPLOYMENT.md` - Detailed deployment guide
+- `deploy.sh` - Optional local build script
 
 ## 🚀 Quick Start (3 Steps)
 
 ### Step 1: Update Repository Name
-Edit `boyc/vite.config.js` and change the base path:
+Edit `vite.config.js` and change the base path:
 
 ```javascript
 base: '/YOUR-REPO-NAME/', // Replace with your actual GitHub repo name
@@ -72,14 +72,14 @@ Your backend (MongoDB + Express) **cannot** be hosted on GitHub Pages. GitHub Pa
 - **Vercel** (Serverless functions)
 
 After deploying your backend, update the API URL:
-1. Create `boyc/.env.production`:
+1. Create `.env.production`:
 ```env
 VITE_API_URL=https://your-backend-url.com/api
 ```
 
 ### Environment Variables
 If you need environment variables in production:
-1. Add them to `boyc/.env.production`
+1. Add them to `.env.production`
 2. Or use GitHub Secrets (Settings → Secrets and variables → Actions)
 
 ## 🐛 Troubleshooting
@@ -92,7 +92,7 @@ If you need environment variables in production:
 ### Build Fails
 - ✅ Check the Actions tab for error details
 - ✅ Ensure all dependencies are in `package.json`
-- ✅ Test build locally: `cd boyc && npm run build`
+- ✅ Test build locally: `npm run build`
 
 ### Blank Page
 - ✅ Check browser console for errors
@@ -129,7 +129,7 @@ No manual deployment needed!
 
 To use your own domain (e.g., `mydramaapp.com`):
 
-1. Create `boyc/public/CNAME` file:
+1. Create `public/CNAME` file:
 ```
 mydramaapp.com
 ```
@@ -159,8 +159,8 @@ Value: YOUR-USERNAME.github.io
 If deployment fails:
 1. Check the Actions tab for detailed error logs
 2. Verify all steps in this guide
-3. Test build locally: `cd boyc && npm run build`
-4. Check that `boyc/dist` folder is created successfully
+3. Test build locally: `npm run build`
+4. Check that `dist` folder is created successfully
 
 ---
 

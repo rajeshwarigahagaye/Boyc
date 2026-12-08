@@ -7,7 +7,7 @@ This plan implements a React-based movie review diary application with localStor
 ## Tasks
 
 - [x] 1. Set up project structure and dependencies
-  - Create component directory structure in `boyc/src/pages/Movies/`
+  - Create component directory structure in `src/pages/Movies/`
   - Install property-based testing library: `@fast-check/vitest`
   - Create base CSS file for cyberpunk theme variables
   - _Requirements: 10.4, 10.5_
