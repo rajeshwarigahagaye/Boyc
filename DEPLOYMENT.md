@@ -1,5 +1,7 @@
 # GitHub Pages Deployment Guide
 
+> **Current hosting choice:** To deploy the frontend on Vercel and the backend on Render, follow [RENDER_VERCEL_DEPLOYMENT.md](./RENDER_VERCEL_DEPLOYMENT.md). This guide remains for the existing GitHub Pages deployment.
+
 ## Prerequisites
 - GitHub repository created
 - Code pushed to GitHub

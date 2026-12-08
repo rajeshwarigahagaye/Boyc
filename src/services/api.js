@@ -45,7 +45,7 @@ api.interceptors.response.use(
         } catch {
           // Redirecting still clears the in-memory view when session storage is unavailable.
         }
-        window.location.href = '/Boyc/?session=expired';
+        window.location.href = `${import.meta.env.BASE_URL}?session=expired`;
       }
     }
     return Promise.reject(error);

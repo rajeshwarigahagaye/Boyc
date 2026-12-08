@@ -13,12 +13,14 @@ import ResetPassword from './pages/Auth/ResetPassword'
 import PasswordResetSuccess from './pages/Auth/PasswordResetSuccess'
 import NotFound from './pages/NotFound/NotFound'
 
+const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 function App() {
   return (
     <AuthProvider>
       <ThemeProvider>
         <SearchProvider>
-          <Router basename="/Boyc">
+          <Router basename={routerBasename}>
             <div className="landing-container">
               <TopNav />
               <Routes>

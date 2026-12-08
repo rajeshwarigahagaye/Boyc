@@ -1,5 +1,7 @@
 # Backend Deployment Guide
 
+> **Current setup:** Use [RENDER_VERCEL_DEPLOYMENT.md](./RENDER_VERCEL_DEPLOYMENT.md) for the repository's Render Blueprint and Vercel frontend. The older instructions below describe the previous GitHub Pages setup.
+
 ## Problem
 GitHub Pages only hosts static files (your React frontend). Your backend server needs to be deployed separately.
 

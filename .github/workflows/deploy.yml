@@ -36,6 +36,7 @@ jobs:
         run: npm run build
         env:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
+          VITE_BASE_PATH: /Boyc/
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

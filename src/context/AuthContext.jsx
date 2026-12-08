@@ -126,7 +126,7 @@ export const AuthProvider = ({ children }) => {
     window.dispatchEvent(new CustomEvent('boyc:theme-reset'));
 
     setTimeout(() => {
-      window.location.href = '/Boyc/';
+      window.location.href = import.meta.env.BASE_URL;
     }, 50);
     return { success: true };
   };

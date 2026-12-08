@@ -103,55 +103,7 @@ curl -X POST http://localhost:5000/api/auth/login \
 
 ## Deployment to Production
 
-### Deploy to Render.com (Free - Recommended)
-
-1. **Prepare for deployment:**
-   - Ensure `render.yaml` exists in this directory
-   - Push code to GitHub
-
-2. **Create MongoDB Atlas database:**
-   - Go to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
-   - Create free M0 cluster
-   - Get connection string
-
-3. **Deploy on Render:**
-   - Go to [Render.com](https://render.com)
-   - Sign up with GitHub
-   - New → Web Service
-   - Connect your repository
-   - Root Directory: `server`
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-
-4. **Set environment variables on Render:**
-   - `MONGODB_URI`: Your MongoDB Atlas connection string
-   - `JWT_SECRET`: Random secure string
-   - `NODE_ENV`: `production`
-
-5. **Update CORS in `server.js`:**
-   ```javascript
-   app.use(cors({
-     origin: [
-       'http://localhost:5173',
-       'https://yourusername.github.io'
-     ],
-     credentials: true
-   }));
-   ```
-
-6. **Deploy and get your backend URL**
-   - Example: `https://boyc-backend.onrender.com`
-
-**📖 See `../BACKEND_DEPLOYMENT.md` for detailed deployment guide**
-
-### After Deployment
-
-Update your frontend `.env`:
-```env
-VITE_API_URL=https://your-backend-url.onrender.com/api
-```
-
-Then rebuild and redeploy your frontend to GitHub Pages.
+For the current Render backend and Vercel frontend setup, follow the repository's [Render and Vercel deployment guide](../RENDER_VERCEL_DEPLOYMENT.md). The root `render.yaml` configures the backend service; set production secrets in Render and `VITE_API_URL` in Vercel.
 
 ## Troubleshooting
 
@@ -192,7 +144,6 @@ server/
 │   ├── reviews.js       # Review CRUD routes
 │   └── users.js         # User profile routes
 ├── .env.example         # Environment variables template
-├── render.yaml          # Render deployment config
 ├── server.js            # Main server file
 └── package.json         # Dependencies
 ```
@@ -205,7 +156,7 @@ server/
 | `MONGODB_URI` | Yes | - | MongoDB connection string |
 | `JWT_SECRET` | Yes | - | Secret for JWT tokens |
 | `NODE_ENV` | No | development | Environment mode |
-| `FRONTEND_URL` | No | local BOYC URL | Frontend URL including `/Boyc/` path, used in email reset links |
+| `FRONTEND_URL` | No | local BOYC URL | Frontend URL used for CORS and password-reset links |
 | `CLOUDINARY_CLOUD_NAME` | Required for production uploads | - | Cloudinary cloud name |
 | `CLOUDINARY_API_KEY` | Required for production uploads | - | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Required for production uploads | - | Cloudinary API secret; backend only |
